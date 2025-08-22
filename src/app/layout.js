@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "./Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +23,89 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Navbar></Navbar>
         {children}
+        {/* Unique Footer */}
+        <footer className=" mt-16 border border-b-gray-800 rounded-2xl">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div className="flex flex-col md:flex-row md:justify-between md:items-start space-y-8 md:space-y-0">
+              {/* Logo & Description */}
+              <div className="md:w-1/3">
+                <div className="flex items-center space-x-3 mb-4">
+                  <img
+                    src="https://storage.googleapis.com/a1aa/image/a95f9efe-a1af-4539-1192-39c39dec6e12.jpg"
+                    alt="Company logo"
+                    className="h-10 w-10"
+                  />
+                  <span className="text-lg font-bold ">
+                    CompanyName
+                  </span>
+                </div>
+                <p className="text-gray-400">
+                  Innovating your world with smart products that simplify life
+                  and boost productivity.
+                </p>
+              </div>
+
+              {/* Quick Links */}
+              <div className="md:w-1/3 flex flex-col space-y-2">
+                <h4 className=" font-semibold mb-2">Quick Links</h4>
+                <a className="hover:text-blue-500 transition" href="/">
+                  Home
+                </a>
+                <a className="hover:text-blue-500 transition" href="/products">
+                  Products
+                </a>
+                <a className="hover:text-blue-500 transition" href="/login">
+                  Login
+                </a>
+              </div>
+
+              {/* Newsletter Signup */}
+              <div className="md:w-1/3">
+                <h4 className=" font-semibold mb-2">
+                  Subscribe to Newsletter
+                </h4>
+                <p className="text-gray-400 mb-4">
+                  Get updates on new products and offers.
+                </p>
+                <form className="flex">
+                  <input
+                    type="email"
+                    placeholder="Your email"
+                    className="w-full px-4 py-2 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-2 bg-blue-600  font-semibold rounded-r-md hover:bg-blue-700 transition"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+                {/* Social Icons */}
+                <div className="flex space-x-4 mt-4">
+                  <a href="#" className="hover:text-blue-500 transition">
+                    <i className="fab fa-facebook-f"></i>
+                  </a>
+                  <a href="#" className="hover:text-blue-500 transition">
+                    <i className="fab fa-twitter"></i>
+                  </a>
+                  <a href="#" className="hover:text-blue-500 transition">
+                    <i className="fab fa-instagram"></i>
+                  </a>
+                  <a href="#" className="hover:text-blue-500 transition">
+                    <i className="fab fa-linkedin-in"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Divider */}
+            <div className="border-t border-gray-700 mt-8 pt-4 text-center text-sm ">
+              © 2024 CompanyName. All rights reserved.
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
